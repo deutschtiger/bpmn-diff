@@ -1,0 +1,497 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  color: #444;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: IBM Plex Sans, sans-serif;
+  font-size: 12px;
+}
+
+h1, h2, h3, h4 {
+  font-weight: normal;
+}
+
+.content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.io-control {
+  background: #fff;
+  border: #eee;
+  border-radius: 2px;
+  padding: 5px;
+}
+
+.bjs-powered-by {
+  padding-bottom: 2px;
+}
+
+.io-control-list {
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+}
+
+button.inactive, a.inactive {
+  color: #e0e0e0;
+  cursor: default;
+  color: #0a0a0a66 !important;
+}
+
+.close {
+  text-shadow: 0 1px #fff;
+  opacity: .2;
+  vertical-align: middle;
+  margin-left: 5px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+a:link {
+  text-decoration: none;
+}
+
+button, a, a:visited {
+  color: #555;
+}
+
+button:hover, a:hover {
+  color: #333;
+}
+
+.vr {
+  vertical-align: top;
+  border-right: 1px solid #999;
+  height: 26px;
+  display: inline-block;
+}
+
+.io-control-list a, .io-control-list button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.io-control-list.io-horizontal, .io-control-list.io-horizontal li {
+  display: inline-block;
+}
+
+.io-control-list.io-horizontal a, .io-control-list.io-horizontal button {
+  margin: 0 5px;
+  padding: 2px;
+}
+
+.io-control hr {
+  border: none;
+  border-top: 1px solid #eee;
+}
+
+.io-dialog {
+  display: none;
+}
+
+.io-dialog.open {
+  display: block;
+}
+
+.io-dialog.open:before {
+  content: "";
+  opacity: .2;
+  z-index: 1001;
+  background: #666;
+  position: fixed;
+  inset: 0;
+}
+
+.io-dialog .content {
+  z-index: 1001;
+  background: #fff;
+  border-radius: 2px;
+  height: auto;
+  padding: 10px 30px 20px;
+  position: fixed;
+  box-shadow: 0 1px 4px #0000004d;
+}
+
+.io-dialog .project-logo {
+  width: 54px;
+  height: 54px;
+  font-size: 48px;
+  position: absolute;
+  bottom: 27px;
+  right: 27px;
+}
+
+@media (width <= 599px) {
+  .io-dialog .content {
+    width: auto;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+  }
+}
+
+@media (width >= 600px) {
+  .io-dialog .content {
+    width: 600px;
+    margin-left: -300px;
+    top: 100px;
+    left: 50%;
+  }
+}
+
+[class^="icon-"]:before, [class*=" icon-"]:before {
+  speak: none;
+  text-decoration: inherit;
+  text-align: center;
+  font-variant: normal;
+  text-transform: none;
+  width: 1em;
+  font-family: bpmnio;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1em;
+  display: inline-block;
+}
+
+.icon-plus:before {
+  content: "";
+}
+
+.icon-loading:before {
+  content: "";
+}
+
+.icon-minus:before {
+  content: "";
+}
+
+.icon-open:before {
+  content: "";
+}
+
+.icon-picture:before {
+  content: "";
+}
+
+.icon-download:before {
+  content: "";
+}
+
+.icon-size-reset:before {
+  content: "";
+}
+
+.icon-bpmn-io:before {
+  content: "";
+}
+
+.icon-info:before {
+  content: "";
+}
+
+.icon-comment:before {
+  content: "";
+}
+
+.icon-undo:before {
+  content: "";
+}
+
+.icon-redo:before {
+  content: "";
+}
+
+.icon-plus-circled:before {
+  content: "";
+}
+
+svg.diff-removed {
+  background: #e56283;
+}
+
+.diff-removed.djs-element:not(.djs-connection) > .djs-visual > :first-child {
+  fill: #e56283 !important;
+}
+
+.diff-removed.djs-connection > .djs-visual > :first-child {
+  stroke: #bb163f !important;
+}
+
+.marker.marker-removed {
+  background: #bb163f;
+}
+
+svg.diff-added {
+  background: #90dd5f;
+}
+
+.diff-added.djs-element:not(.djs-connection) > .djs-visual > :first-child {
+  fill: #90dd5f !important;
+}
+
+.diff-added.djs-connection > .djs-visual > :first-child {
+  stroke: #54b415 !important;
+}
+
+.marker.marker-added {
+  background: #54b415;
+}
+
+svg.diff-layout-changed {
+  background: #4d79a3;
+}
+
+.diff-layout-changed.djs-element:not(.djs-connection) > .djs-visual > :first-child {
+  fill: #4d79a3 !important;
+}
+
+.diff-layout-changed.djs-connection > .djs-visual > :first-child {
+  stroke: #185085 !important;
+}
+
+.marker.marker-layout-changed {
+  background: #185085;
+}
+
+svg.diff-changed {
+  background: #fbc16c;
+}
+
+.diff-changed.djs-element:not(.djs-connection) > .djs-visual > :first-child {
+  fill: #fbc16c !important;
+}
+
+.diff-changed.djs-connection > .djs-visual > :first-child {
+  stroke: #cd8318 !important;
+}
+
+.marker.marker-changed {
+  background: #cd8318;
+}
+
+.content {
+  width: 100%;
+  height: 100%;
+  display: table;
+  position: relative;
+}
+
+.di-container {
+  border-collapse: collapse;
+  width: 50%;
+  height: 100%;
+  display: table-cell;
+  position: relative;
+}
+
+.di-container.left {
+  border-right: 10px dotted #ccc;
+}
+
+.di-header {
+  z-index: 10;
+  opacity: .9;
+  background: #eee;
+  border-radius: 5px;
+  margin: 20px;
+  padding: 10px;
+  position: absolute;
+  top: 0;
+}
+
+.di-header:hover {
+  opacity: 1;
+}
+
+.di-header h2 {
+  margin-top: 0;
+}
+
+.right .di-header {
+  text-align: right;
+  right: 0;
+}
+
+.canvas {
+  height: 100%;
+  display: block;
+}
+
+.djs-shape.highlight .djs-outline {
+  stroke-width: 10px;
+  fill: #ff0;
+  stroke: #ff0 !important;
+}
+
+.djs-container {
+  overflow: hidden;
+}
+
+.drop-marker {
+  border: 5px dashed #ccc;
+  border-radius: 20px;
+  position: absolute;
+  inset: 20px;
+}
+
+.di-container .drop-marker, .di-container.dropping :not(.drop-marker) {
+  display: none;
+}
+
+.dropping .drop-marker {
+  display: block;
+}
+
+.changeDetails table {
+  background-color: #fff;
+  border: 2px solid orange;
+  width: 300px;
+}
+
+.changeDetails th {
+  text-align: left;
+}
+
+.marker {
+  color: #fff;
+  background-color: gray;
+  border-radius: 50%;
+  padding-left: 6px;
+  padding-right: 6px;
+  font-size: 150%;
+  font-weight: bold;
+}
+
+.marker-changed {
+  padding: 2px 5px;
+  font-size: 130%;
+}
+
+.marker-layout-changed {
+  padding: 2px 4px;
+  font-size: 120%;
+}
+
+#changes-overview {
+  color: #666;
+  z-index: 110;
+  height: 40%;
+  padding-top: 40px;
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  right: 25%;
+}
+
+#changes-overview.collapsed {
+  height: 45px;
+}
+
+#changes-overview .changes {
+  background: #f8f8f8;
+  border-radius: 2px 2px 0 0;
+  height: 100%;
+  padding: 20px;
+  position: relative;
+  overflow-y: auto;
+  box-shadow: 0 1px 4px #000c;
+}
+
+#changes-overview table {
+  text-align: left;
+  border-collapse: collapse;
+  width: 100%;
+  height: 100%;
+}
+
+#changes-overview table tr {
+  line-height: 30px;
+}
+
+#changes-overview thead tr {
+  border-bottom: 1px solid #999;
+}
+
+#changes-overview .entry:hover {
+  cursor: pointer;
+  background-color: #ddd;
+}
+
+#changes-overview .status {
+  color: #f9f9f9;
+  white-space: nowrap;
+  padding: 0 5px;
+  font-weight: bold;
+  line-height: 20px;
+  display: inline-block;
+}
+
+#changes-overview .entry.removed .status {
+  background-color: red;
+}
+
+#changes-overview .entry.added .status {
+  background-color: green;
+}
+
+#changes-overview .entry.changed .status {
+  background-color: orange;
+}
+
+#changes-overview .entry.layout-changed .status {
+  background-color: #00f;
+}
+
+#changes-overview .show-hide-toggle {
+  cursor: pointer;
+  cursor: pointer;
+  background: #f0f0f0;
+  border-radius: 5px 5px 0 0;
+  height: 40px;
+  margin: 0 0 0 auto;
+  padding: 5px 10px;
+  line-height: 30px;
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  right: 20px;
+}
+
+#changes-overview .show-hide-toggle:hover {
+  background: #ccc;
+}
+
+#changes-overview.collapsed .io-control {
+  box-shadow: 0 1px 4px #54b4154d;
+}
+
+#changes-overview.collapsed .show-hide-toggle {
+  color: #fff;
+  background: #aaa;
+}
+
+#changes-overview.collapsed .show-hide-toggle:hover {
+  background: #999;
+}
+
+#changes-overview.collapsed .changes {
+  background: #aaa;
+  overflow: hidden;
+}
+
+#changes-overview, #changes-overview.collapsed {
+  transition: all .1s linear;
+}
+/*# sourceMappingURL=bpmn-diff.aa436662.css.map */
